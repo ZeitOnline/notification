@@ -118,18 +118,23 @@
 							<button type="button" class="toggle-button" data-value="success">Success</button>
 							<button type="button" class="toggle-button" data-value="error">Error</button>
 						</fieldset>
-
-					</div>
-					<div class="form-row">
 						<fieldset class="toggle-button-group" id="icon-buttons" data-value="">
 							<legend class="form-label">Icon</legend>
 							<button type="button" class="toggle-button" data-value="warning">Warning</button>
 							<button type="button" class="toggle-button" data-value="information">Information</button>
 						</fieldset>
+					</div>
+					<div class="form-row">
+
 
 						<fieldset class="toggle-button-group" id="timer-buttons">
 							<legend class="form-label">Timer</legend>
 							<button type="button" class="toggle-button" data-value="true">with Timer</button>
+							<label class="sr-only" for="duration-input">Stored timer duration in milliseconds</label>
+							<input type="text" id="duration-input" name="duration" class="input--underline timer-duration-input"
+								inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="5000" disabled
+								title="Stored in localStorage (z.notification.duration). Empty = no preference, so no timer runs." />
+							<span class="timer-duration-unit" aria-hidden="true">ms</span>
 						</fieldset>
 					</div>
 
@@ -145,12 +150,6 @@
 						<label class="form-label form-label--stacked" for="message-input">Message</label>
 						<input type="text" id="message-input" name="message" class="input--underline"
 							value="This is the default message" />
-					</div>
-
-					<div class="form-message">
-						<label class="form-label form-label--stacked" for="settings-href-input">Settings URL <span class="form-label--hint">(optional, requires Timer)</span></label>
-						<input type="url" id="settings-href-input" name="settingsHref" class="input--underline"
-							placeholder="https://your-settings-page.com/" />
 					</div>
 
 					<button type="submit" class="button" id="show-notification-btn">Show Notification</button>
@@ -211,6 +210,35 @@
 			});
 		});
 
+		// Stored timer duration: the library only runs a timer when the user has stored a
+		// duration preference, so the demo lets you set or clear it.
+		const STORED_DURATION_KEY = 'z.notification.duration';
+		const durationInput = document.getElementById('duration-input');
+		try {
+			durationInput.value = localStorage.getItem(STORED_DURATION_KEY) ?? '';
+		} catch {
+			// storage unavailable, leave the field empty
+		}
+		// The duration field is only active while "with Timer" is selected.
+		const timerGroup = document.getElementById('timer-buttons');
+		const syncDurationInput = () => {
+			durationInput.disabled = timerGroup.dataset.value !== 'true';
+		};
+		syncDurationInput();
+		timerGroup.addEventListener('click', syncDurationInput);
+		durationInput.addEventListener('input', () => {
+			const duration = Number(durationInput.value);
+			try {
+				if (durationInput.value !== '' && duration > 0) {
+					localStorage.setItem(STORED_DURATION_KEY, String(duration));
+				} else {
+					localStorage.removeItem(STORED_DURATION_KEY);
+				}
+			} catch {
+				// storage unavailable, nothing to persist
+			}
+		});
+
 		// Custom Notification Builder Form Handler
 		const notificationForm = document.getElementById('notification-form');
 		notificationForm.addEventListener('submit', (event) => {
@@ -223,7 +251,6 @@
 			const interaction = document.getElementById('interaction-buttons').dataset.value;
 			const hasTimer = document.getElementById('timer-buttons').dataset.value === 'true';
 			const message = document.getElementById('message-input').value || 'Notification message';
-			const settingsHref = document.getElementById('settings-href-input').value || undefined;
 
 			const options = {
 				element: event.submitter,
@@ -235,7 +262,6 @@
 			if (group) options.group = group;
 			if (status) options.status = status;
 			if (icon) options.icon = icon;
-			if (settingsHref) options.settings = { url: settingsHref };
 
 			if (interaction === 'button') {
 				options.button = {

@@ -345,3 +345,18 @@ nav>a {
 	pointer-events: none;
 	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
 }
+.timer-duration-input {
+	flex: 0 0 5rem;
+	text-align: right;
+}
+
+.timer-duration-input:disabled,
+.timer-duration-input:disabled + .timer-duration-unit {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.timer-duration-unit {
+	color: var(--z-ds-color-text-55);
+	font-size: var(--z-ds-fontsize-14);
+}
