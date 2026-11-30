@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.7.0](https://github.com/ZeitOnline/notification/compare/notification-v2.6.1...notification-v2.7.0) (2026-11-30)
+
+
+### 🚀 Features
+
+* **demo:** let the demo set the stored timer duration ([#85](https://github.com/ZeitOnline/notification/issues/85)) ([a558679](https://github.com/ZeitOnline/notification/commit/a558679b7f7933779a2329e0944b250085868ced))
+
+
+### 🐛 Bug Fixes
+
+* **a11y:** pause the timer on keyboard focus and restore focus on removal ([#83](https://github.com/ZeitOnline/notification/issues/83)) ([a5505d7](https://github.com/ZeitOnline/notification/commit/a5505d7091bb42c560fbd2c31bfef9956d4486c7))
+
+
+### 📝 Other Changes
+
+* **eslint:** update @zeitonline/eslint-config to 3.1 ([#82](https://github.com/ZeitOnline/notification/issues/82)) ([4405ca3](https://github.com/ZeitOnline/notification/commit/4405ca3f5c664f531defe3b3b47eb271b4c313f9))
+* let eslint check typescript files ([#80](https://github.com/ZeitOnline/notification/issues/80)) ([2629931](https://github.com/ZeitOnline/notification/commit/26299317196f871b35c5622db835884aeaa700f9))
+* pin Node to 26 ([#84](https://github.com/ZeitOnline/notification/issues/84)) ([d88f67c](https://github.com/ZeitOnline/notification/commit/d88f67cdfbf336b52ae027a723af51309ef74fff))
+
 ## [2.6.1](https://github.com/ZeitOnline/notification/compare/notification-v2.6.0...notification-v2.6.1) (2026-10-14)
 
 
